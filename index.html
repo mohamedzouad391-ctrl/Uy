@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>موقعي الاحترافي</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0f172a;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      right: 0;
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #38bdf8;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 12px;
+      transition: 0.3s;
+      font-size: 17px;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(135deg,#0f172a,#1e293b,#334155);
+    }
+
+    .hero-content h1 {
+      font-size: 60px;
+      margin-bottom: 20px;
+      animation: fadeIn 1s ease;
+    }
+
+    .hero-content p {
+      font-size: 20px;
+      color: #cbd5e1;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 30px;
+      background: #38bdf8;
+      color: white;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: 0.3s;
+      font-size: 18px;
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+      background: #0ea5e9;
+    }
+
+    section {
+      padding: 100px 10%;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 40px;
+      margin-bottom: 50px;
+      color: #38bdf8;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 20px;
+      transition: 0.4s;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      background: #334155;
+    }
+
+    .card h3 {
+      margin-bottom: 15px;
+      color: #38bdf8;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 18px;
+      transition: 0.4s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    .contact-form {
+      max-width: 600px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: #1e293b;
+      color: white;
+      font-size: 16px;
+    }
+
+    .contact-form button {
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: #38bdf8;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact-form button:hover {
+      background: #0ea5e9;
+      transform: scale(1.03);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #020617;
+      color: #94a3b8;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hidden {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s;
+    }
+
+    .show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media(max-width: 768px) {
+      .hero-content h1 {
+        font-size: 40px;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Moumen</div>
+
+    <nav>
+      <a href="#home">الرئيسية</a>
+      <a href="#services">الخدمات</a>
+      <a href="#gallery">المعرض</a>
+      <a href="#contact">اتصل بنا</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>موقع ويب احترافي</h1>
+      <p>
+        تصميم عصري وجذاب باستخدام HTML CSS JavaScript
+      </p>
+
+      <a href="#services" class="btn">ابدأ الآن</a>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2 class="title hidden">خدماتنا</h2>
+
+    <div class="cards">
+      <div class="card hidden">
+        <h3>تصميم مواقع</h3>
+        <p>
+          نصمم مواقع حديثة وسريعة ومتجاوبة مع جميع الأجهزة.
+        </p>
+      </div>
+
+      <div class="card hidden">
+        <h3>برمجة احترافية</h3>
+        <p>
+          أكواد نظيفة ومنظمة بأفضل الممارسات الحديثة.
+        </p>
+      </div>
+
+      <div class="card hidden">
+        <h3>حماية وسرعة</h3>
+        <p>
+          أداء عالي وتجربة مستخدم ممتازة.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2 class="title hidden">معرض الصور</h2>
+
+    <div class="gallery">
+      <img class="hidden" src="https://picsum.photos/500/300?1">
+      <img class="hidden" src="https://picsum.photos/500/300?2">
+      <img class="hidden" src="https://picsum.photos/500/300?3">
+      <img class="hidden" src="https://picsum.photos/500/300?4">
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="title hidden">تواصل معنا</h2>
+
+    <form class="contact-form hidden">
+      <input type="text" placeholder="اسمك">
+      <input type="email" placeholder="بريدك الإلكتروني">
+      <textarea rows="6" placeholder="اكتب رسالتك هنا..."></textarea>
+
+      <button type="submit">إرسال</button>
+    </form>
+  </section>
+
+  <footer>
+    جميع الحقوق محفوظة © 2026
+  </footer>
+
+  <script>
+    // تأثير ظهور العناصر أثناء النزول
+    const hiddenElements = document.querySelectorAll('.hidden');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+        }
+      });
+    });
+
+    hiddenElements.forEach((el) => observer.observe(el));
+
+
+    // رسالة عند إرسال الفورم
+    const form = document.querySelector('.contact-form');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('تم إرسال رسالتك بنجاح ✅');
+      form.reset();
+    });
+
+
+    // تغيير لون الهيدر عند النزول
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+
+      if(window.scrollY > 50){
+        header.style.background = '#020617';
+      } else {
+        header.style.background = 'rgba(0,0,0,0.3)';
+      }
+    });
+  </script>
+
+</body>
+</html>
